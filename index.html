@@ -8,9 +8,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="猫爪甲">
-
-
-
 <title>猫爪甲</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -24,7 +21,6 @@ body{
   -webkit-font-smoothing:antialiased;
   font-size:16px;
 }
-/* 弥散背景 */
 #bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(160deg,#FFE9F1 0%,#F6E7FB 48%,#FFF2E9 100%)}
 #bg i{position:absolute;border-radius:50%;display:block}
 #bg i:nth-child(1){width:340px;height:340px;left:-110px;top:-120px;background:radial-gradient(circle,rgba(255,182,212,.95),rgba(255,182,212,0) 70%)}
@@ -33,8 +29,6 @@ body{
 #bg u{position:absolute;inset:0;display:block;opacity:.5;
   background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:4px 4px}
 #app{position:relative;z-index:2;min-height:100%;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
-
-/* 通用 */
 .pad{padding:0 18px}
 .card{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(196,138,160,.14)}
 .row{display:flex;align-items:center}
@@ -48,44 +42,29 @@ body{
 .label{font-size:11px;color:#A08F94;font-weight:700;letter-spacing:.7px;margin:18px 18px 8px}
 svg{display:block}
 .ic{flex:none}
-
-/* 头部 */
 .head{display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 18px 0}
 .badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#FFA9C3,#C877C4);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(214,120,168,.35);flex:none}
-
-/* 轮播 */
 .banner{margin:16px 18px 0;height:158px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 24px rgba(196,138,160,.22);display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .banner::-webkit-scrollbar{display:none}
 .banner .slide{flex:0 0 100%;scroll-snap-align:center;position:relative}
 .banner img{width:100%;height:100%;object-fit:cover;display:block}
-.banner .cap{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 2px 8px rgba(120,60,90,.5)}
-.banner .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(90,40,70,.28))}
 .dots{display:flex;justify-content:center;gap:5px;margin-top:9px}
 .dots i{width:5px;height:5px;border-radius:3px;background:#E6D2D9;display:block;transition:.25s}
 .dots i.on{width:15px;background:var(--pink)}
-
-/* 四宫格特色 */
 .feat{display:flex;margin:0 18px;background:#fff;border-radius:20px;padding:13px 4px;box-shadow:0 6px 18px rgba(196,138,160,.14)}
 .feat div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
 .feat .t{font-size:11.5px;font-weight:700}
 .feat .s{font-size:9px;color:#A8969B}
-
-/* 功能双卡 */
 .two{display:flex;gap:11px;margin:12px 18px 0}
 .big{flex:1;height:112px;border-radius:20px;background:#fff;box-shadow:0 8px 20px rgba(196,138,160,.16);padding:15px;position:relative;overflow:hidden}
 .big .lab{font-size:14px;font-weight:800}
 .big .sm{font-size:9.5px;color:#A8969B;margin-top:4px;line-height:1.4}
-.big img{position:absolute;right:-10px;bottom:-12px;width:78px;height:78px;object-fit:cover;border-radius:18px;transform:rotate(-8deg)}
 .big .go{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:11px;background:var(--soft);display:flex;align-items:center;justify-content:center}
-
-/* 横滑推荐 */
 .hscroll{display:flex;gap:10px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}
 .hscroll::-webkit-scrollbar{display:none}
 .rec{flex:0 0 108px;height:136px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 6px 16px rgba(196,138,160,.18)}
 .rec img{width:100%;height:100%;object-fit:cover}
 .rec span{position:absolute;left:8px;bottom:7px;font-size:10px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
-
-/* 底栏 */
 .tabbar{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:72px;border-radius:36px;
   background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   border:1px solid rgba(255,255,255,.95);box-shadow:0 16px 32px rgba(190,130,160,.28),inset 0 1px 0 #fff;
@@ -97,8 +76,6 @@ svg{display:block}
   display:flex;align-items:center;gap:5px;padding:0 13px;white-space:nowrap;
   box-shadow:0 8px 18px rgba(232,96,127,.42),inset 0 1px 0 rgba(255,255,255,.5)}
 .pill b{font-size:12.5px;color:#fff;font-weight:700}
-
-/* 表单 */
 .field{background:#fff;border-radius:16px;padding:13px 15px;box-shadow:0 4px 14px rgba(196,138,160,.12);margin:0 18px 10px}
 .field .k{font-size:11px;color:var(--gray);font-weight:700}
 .field input,.field textarea{width:100%;border:0;outline:0;font-size:14px;color:var(--ink);background:transparent;margin-top:6px;font-family:inherit}
@@ -109,8 +86,6 @@ svg{display:block}
 .btn:disabled{opacity:.55;box-shadow:none}
 .btn.ghost{background:#fff;color:var(--pink);box-shadow:0 6px 16px rgba(196,138,160,.16)}
 .btn.sm{height:42px;font-size:14px;border-radius:21px;width:100%;margin:8px 0 0}
-
-/* 上传槽 */
 .slot{margin:0 18px;height:172px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(196,138,160,.14);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -119,18 +94,12 @@ svg{display:block}
   font-weight:700;padding:3px 8px;border-radius:8px;z-index:3}
 .slot .del{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:13px;background:rgba(0,0,0,.42);color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:15px;z-index:3}
-
-/* 结果 */
 .result{margin:0 18px;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(196,138,160,.24);background:#fff}
 .result img{width:100%;display:block}
-
-/* 记录网格 */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
 .grid .cell{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#FDEFF3;box-shadow:0 6px 16px rgba(196,138,160,.14)}
 .grid .cell img{width:100%;height:100%;object-fit:cover}
 .grid .cell .d{position:absolute;left:8px;bottom:7px;font-size:9.5px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-
-/* 列表 */
 .list{margin:0 18px;background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(196,138,160,.13);padding:2px 15px}
 .li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #F7E9ED}
 .li:last-child{border-bottom:0}
@@ -138,8 +107,6 @@ svg{display:block}
 .li .tt{font-size:14px;font-weight:600}
 .li .ss{font-size:10px;color:#A8969B;margin-top:3px}
 .li .ar{margin-left:auto;color:#D9C6CB;font-size:16px}
-
-/* 头卡 */
 .head-card{margin:calc(14px + env(safe-area-inset-top)) 18px 0;height:186px;border-radius:28px;position:relative;overflow:hidden;
   background:linear-gradient(150deg,#FF8FB2,#E86FA0 55%,#9C5FB0);box-shadow:0 16px 32px rgba(190,120,160,.28)}
 .head-card i{position:absolute;border-radius:50%;display:block}
@@ -150,7 +117,6 @@ svg{display:block}
 .gear{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
 .who{position:absolute;left:20px;top:48px;display:flex;align-items:center;gap:13px}
 .ava{width:72px;height:72px;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ava img{width:64px;height:64px;border-radius:32px;object-fit:cover}
 .who .nm{font-size:22px;font-weight:700;color:#fff}
 .who .ds{font-size:10px;color:rgba(255,255,255,.82);margin-top:4px}
 .stats{position:absolute;left:18px;right:18px;bottom:14px;display:flex;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
@@ -158,8 +124,6 @@ svg{display:block}
 .stats b{font-size:17px}
 .stats span{display:block;font-size:9px;color:rgba(255,255,255,.82);margin-top:2px}
 .stats div+div{border-left:1px solid rgba(255,255,255,.22)}
-
-/* 弹层 */
 .sheet{position:fixed;inset:0;z-index:80;display:none}
 .sheet.on{display:block}
 .sheet .mask{position:absolute;inset:0;background:rgba(60,30,45,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
@@ -187,7 +151,6 @@ svg{display:block}
 <div id="app"></div>
 <div class="toast" id="toast"></div>
 <script>
-/* ---------------- 图标 ---------------- */
 const IC={
  home_l:'<path d="M4 10.4 12 3.9l8 6.5v8.4a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 18.8Z"/><path d="M9.5 20.5v-5.3h5v5.3"/>',
  home_f:'<path fill-rule="evenodd" d="M3 10.1 12 2.9l9 7.2V18.9a2.1 2.1 0 0 1-2.1 2.1H5.1A2.1 2.1 0 0 1 3 18.9Z M9.5 21v-5.6h5V21Z"/>',
@@ -216,8 +179,6 @@ function svg(k,size,color,sw){
 function fillSvg(k,size,color){
   return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" stroke="none">${IC[k]}</svg>`;
 }
-
-/* ---------------- 状态与存储 ---------------- */
 const MODELS=[
  ['豆包 Seedream 5.5','doubao-seedream-5-5-261028','5.5'],
  ['Seedream 5.0 Pro','doubao-seedream-5-0-pro-260628','5.0 Pro'],
@@ -242,8 +203,6 @@ const S={
  records:[]
 };
 function save(){localStorage.setItem('nk',S.key);localStorage.setItem('nm',S.model);localStorage.setItem('nt',S.theme);localStorage.setItem('np',S.prompt);localStorage.setItem('nn',S.nickname)}
-
-/* IndexedDB 存记录（图片用 Blob） */
 let DB=null;
 function openDB(){
   return new Promise((res,rej)=>{
@@ -257,14 +216,10 @@ function dbPut(rec){return new Promise((res,rej)=>{const t=DB.transaction('rec',
 function dbAll(){return new Promise((res,rej)=>{const t=DB.transaction('rec','readonly');const q=t.objectStore('rec').getAll();q.onsuccess=()=>res(q.result.sort((a,b)=>b.ts-a.ts));q.onerror=()=>rej(q.error)})}
 function dbDel(id){return new Promise((res,rej)=>{const t=DB.transaction('rec','readwrite');t.objectStore('rec').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 function dbClear(){return new Promise((res)=>{const t=DB.transaction('rec','readwrite');t.objectStore('rec').clear();t.oncomplete=res})}
-
-/* ---------------- 工具 ---------------- */
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function dstr(ts){const d=new Date(ts);return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function todayKey(ts){const d=new Date(ts);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
-
-/* 压缩到最长边 max，返回 dataURL */
 function compress(file,max){
   return new Promise((res,rej)=>{
     const fr=new FileReader();
@@ -286,8 +241,6 @@ function compress(file,max){
   });
 }
 function dataURLtoBlob(u){const [h,b]=u.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:m})}
-
-/* ---------------- 渲染 ---------------- */
 const app=document.getElementById('app');
 function render(){
   document.getElementById('bg').style.background=THEMES.find(t=>t.id===S.theme).css;
@@ -301,8 +254,6 @@ function tabbar(){
     i===S.tab?`<div class="pill">${fillSvg(k+'_f',19,'#fff')}<b>${t}</b></div>`
     :`<div class="idle">${svg(k+'_l',22,'#A8969B')}<span>${t}</span></div>`}</div>`).join('')}</div>`;
 }
-
-/* 首页 */
 function viewHome(){
   const slides=[
     ['linear-gradient(135deg,#FFC7D8 0%,#F198BE 55%,#D97BB8 100%)','奶油花朵 · 短甲','本周最热 · 短甲显干净'],
@@ -337,8 +288,6 @@ function viewHome(){
     :`<div class="hscroll"><div class="empty" style="padding:16px 4px">还没有记录，去「AI 换甲」做第一款吧</div></div>`}
   <div style="text-align:center;font-size:10px;color:#C3B2B7;padding:22px 0 6px">猫爪甲 · 本地出图 · 照片不上传服务器</div>`;
 }
-
-/* 分类 = 全部记录 */
 function viewCat(){
   const rs=S.records;
   return `<div class="head"><div class="h1" style="margin-top:6px">我的美甲</div>
@@ -348,8 +297,6 @@ function viewCat(){
    :`<div class="empty">还没有记录<br>点底部「首页 → AI 换甲」开始</div>`}
   <div style="height:16px"></div>`;
 }
-
-/* 日历 = 按天分组 */
 function viewCal(){
   const g={};
   S.records.forEach(r=>{(g[todayKey(r.ts)]=g[todayKey(r.ts)]||[]).push(r)});
@@ -363,8 +310,6 @@ function viewCal(){
   }).join(''):'<div class="empty">还没有记录</div>'}
   <div style="height:16px"></div>`;
 }
-
-/* 我的 */
 function viewMe(){
   return `
   <div class="head-card">
@@ -393,8 +338,6 @@ function viewMe(){
   </div>
   <div style="text-align:center;font-size:10px;color:#C3B2B7;padding:20px 0 6px">猫爪甲 Web · 2.6.0 · 安卓包与网页共用同一套 Key</div>`;
 }
-
-/* 换甲页 */
 function viewEdit(){
   return `
   <div class="back" data-go="back">‹ 返回</div>
@@ -449,8 +392,6 @@ function bindEdit(){
   const ag=document.querySelector('[data-again]');
   if(ag)ag.onclick=generate;
 }
-
-/* ---------------- 动作 ---------------- */
 function bindMain(){
   document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{S.tab=+el.dataset.tab;S.view='main';render();window.scrollTo(0,0)});
   document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
@@ -482,14 +423,7 @@ async function generate(){
     const res=await fetch('https://ark.cn-beijing.volces.com/api/v3/images/generations',{
       method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.key.trim()},
-      body:JSON.stringify({
-        model:MODELS[S.model][1],
-        prompt:S.prompt,
-        image:[S.baseImg,S.designImg],
-        size:'2K',
-        response_format:'b64_json',
-        watermark:false
-      })
+      body:JSON.stringify({model:MODELS[S.model][1],prompt:S.prompt,image:[S.baseImg,S.designImg],size:'2K',response_format:'b64_json',watermark:false})
     });
     const txt=await res.text();
     let j={};try{j=JSON.parse(txt)}catch(e){}
@@ -569,8 +503,6 @@ async function openRecord(id){
     await dbDel(r.id);S.records=await dbAll();box.remove();render();toast('已删除');
   };
 }
-
-/* 设置弹层 */
 function openSettings(){
   const box=document.createElement('div');
   box.className='sheet on';
@@ -596,7 +528,6 @@ function openSettings(){
     save();box.remove();render();toast('已保存设置');
   };
 }
-/* 主题弹层 */
 function openTheme(){
   const box=document.createElement('div');
   box.className='sheet on';
@@ -613,14 +544,12 @@ function openTheme(){
     S.theme=el.dataset.t;save();box.remove();render();
   });
 }
-
-/* ---------------- 启动 ---------------- */
 (async function init(){
   try{
     await openDB();
     S.records=await dbAll();
   }catch(e){console.warn(e)}
-  const ICON='data:image/png;base64,__ICON_B64__';
+  const ICON='data:image/png;base64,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';
   const l1=document.createElement('link');l1.rel='apple-touch-icon';l1.href=ICON;document.head.appendChild(l1);
   const l2=document.createElement('link');l2.rel='icon';l2.href=ICON;document.head.appendChild(l2);
   render();
