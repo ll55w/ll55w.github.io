@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#FFF3F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="猫爪甲">
+
+
+
+<title>猫爪甲</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --pink:#E8607F; --pink-d:#C94665; --soft:#FDE7EC; --ink:#3B2A2E; --gray:#9A8A8E; --line:#F1D7DC;
+}
+html,body{height:100%}
+body{
+  font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+  color:var(--ink); background:#FFF7F5; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+}
+/* 弥散背景 */
+#bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(160deg,#FFE9F1 0%,#F6E7FB 48%,#FFF2E9 100%)}
+#bg i{position:absolute;border-radius:50%;display:block}
+#bg i:nth-child(1){width:340px;height:340px;left:-110px;top:-120px;background:radial-gradient(circle,rgba(255,182,212,.95),rgba(255,182,212,0) 70%)}
+#bg i:nth-child(2){width:320px;height:320px;right:-110px;top:190px;background:radial-gradient(circle,rgba(196,166,244,.85),rgba(196,166,244,0) 70%)}
+#bg i:nth-child(3){width:340px;height:340px;left:-120px;bottom:-120px;background:radial-gradient(circle,rgba(255,210,196,.9),rgba(255,210,196,0) 70%)}
+#bg u{position:absolute;inset:0;display:block;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.9) .5px,transparent .5px);background-size:4px 4px}
+#app{position:relative;z-index:2;min-height:100%;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+
+/* 通用 */
+.pad{padding:0 18px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(196,138,160,.14)}
+.row{display:flex;align-items:center}
+.grow{flex:1}
+.mut{color:var(--gray)}
+.h1{font-size:23px;font-weight:800;letter-spacing:.5px}
+.sub{font-size:12px;color:var(--gray);margin-top:4px}
+.sec{display:flex;align-items:center;gap:6px;margin:18px 18px 10px}
+.sec b{font-size:14.5px}
+.sec .more{margin-left:auto;font-size:11.5px;color:var(--gray)}
+.label{font-size:11px;color:#A08F94;font-weight:700;letter-spacing:.7px;margin:18px 18px 8px}
+svg{display:block}
+.ic{flex:none}
+
+/* 头部 */
+.head{display:flex;align-items:center;gap:10px;padding:calc(18px + env(safe-area-inset-top)) 18px 0}
+.badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#FFA9C3,#C877C4);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(214,120,168,.35);flex:none}
+
+/* 轮播 */
+.banner{margin:16px 18px 0;height:158px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 24px rgba(196,138,160,.22);display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.banner::-webkit-scrollbar{display:none}
+.banner .slide{flex:0 0 100%;scroll-snap-align:center;position:relative}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner .cap{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 2px 8px rgba(120,60,90,.5)}
+.banner .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 45%,rgba(90,40,70,.28))}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:9px}
+.dots i{width:5px;height:5px;border-radius:3px;background:#E6D2D9;display:block;transition:.25s}
+.dots i.on{width:15px;background:var(--pink)}
+
+/* 四宫格特色 */
+.feat{display:flex;margin:0 18px;background:#fff;border-radius:20px;padding:13px 4px;box-shadow:0 6px 18px rgba(196,138,160,.14)}
+.feat div{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.feat .t{font-size:11.5px;font-weight:700}
+.feat .s{font-size:9px;color:#A8969B}
+
+/* 功能双卡 */
+.two{display:flex;gap:11px;margin:12px 18px 0}
+.big{flex:1;height:112px;border-radius:20px;background:#fff;box-shadow:0 8px 20px rgba(196,138,160,.16);padding:15px;position:relative;overflow:hidden}
+.big .lab{font-size:14px;font-weight:800}
+.big .sm{font-size:9.5px;color:#A8969B;margin-top:4px;line-height:1.4}
+.big img{position:absolute;right:-10px;bottom:-12px;width:78px;height:78px;object-fit:cover;border-radius:18px;transform:rotate(-8deg)}
+.big .go{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:11px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+
+/* 横滑推荐 */
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.rec{flex:0 0 108px;height:136px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 6px 16px rgba(196,138,160,.18)}
+.rec img{width:100%;height:100%;object-fit:cover}
+.rec span{position:absolute;left:8px;bottom:7px;font-size:10px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+
+/* 底栏 */
+.tabbar{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:72px;border-radius:36px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.95);box-shadow:0 16px 32px rgba(190,130,160,.28),inset 0 1px 0 #fff;
+  display:flex;align-items:center;padding:0 6px;z-index:50}
+.tab{flex:1;display:flex;justify-content:center;align-items:center;height:100%}
+.tab .idle{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tab .idle span{font-size:10.5px;color:#B7A6AB}
+.pill{height:42px;border-radius:21px;background:linear-gradient(135deg,#FFB0C8,#EE6E96 45%,#B873C4);
+  display:flex;align-items:center;gap:5px;padding:0 13px;white-space:nowrap;
+  box-shadow:0 8px 18px rgba(232,96,127,.42),inset 0 1px 0 rgba(255,255,255,.5)}
+.pill b{font-size:12.5px;color:#fff;font-weight:700}
+
+/* 表单 */
+.field{background:#fff;border-radius:16px;padding:13px 15px;box-shadow:0 4px 14px rgba(196,138,160,.12);margin:0 18px 10px}
+.field .k{font-size:11px;color:var(--gray);font-weight:700}
+.field input,.field textarea{width:100%;border:0;outline:0;font-size:14px;color:var(--ink);background:transparent;margin-top:6px;font-family:inherit}
+.field textarea{resize:none;min-height:104px;line-height:1.6}
+.btn{height:52px;border-radius:26px;background:linear-gradient(135deg,#FFA3C0,#E8607F 50%,#C065C4);color:#fff;
+  font-size:16px;font-weight:800;border:0;width:calc(100% - 36px);margin:16px 18px 0;
+  box-shadow:0 12px 24px rgba(232,96,127,.36);letter-spacing:.5px}
+.btn:disabled{opacity:.55;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--pink);box-shadow:0 6px 16px rgba(196,138,160,.16)}
+.btn.sm{height:42px;font-size:14px;border-radius:21px;width:100%;margin:8px 0 0}
+
+/* 上传槽 */
+.slot{margin:0 18px;height:172px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(196,138,160,.14);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .ph{display:flex;flex-direction:column;align-items:center;gap:7px;color:#B49AA0;font-size:12px}
+.slot .tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.9);color:var(--pink);font-size:10px;
+  font-weight:700;padding:3px 8px;border-radius:8px;z-index:3}
+.slot .del{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:13px;background:rgba(0,0,0,.42);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px;z-index:3}
+
+/* 结果 */
+.result{margin:0 18px;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(196,138,160,.24);background:#fff}
+.result img{width:100%;display:block}
+
+/* 记录网格 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
+.grid .cell{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#FDEFF3;box-shadow:0 6px 16px rgba(196,138,160,.14)}
+.grid .cell img{width:100%;height:100%;object-fit:cover}
+.grid .cell .d{position:absolute;left:8px;bottom:7px;font-size:9.5px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+
+/* 列表 */
+.list{margin:0 18px;background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(196,138,160,.13);padding:2px 15px}
+.li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #F7E9ED}
+.li:last-child{border-bottom:0}
+.li .ib{width:36px;height:36px;border-radius:12px;background:#FDEEF2;display:flex;align-items:center;justify-content:center;flex:none}
+.li .tt{font-size:14px;font-weight:600}
+.li .ss{font-size:10px;color:#A8969B;margin-top:3px}
+.li .ar{margin-left:auto;color:#D9C6CB;font-size:16px}
+
+/* 头卡 */
+.head-card{margin:calc(14px + env(safe-area-inset-top)) 18px 0;height:186px;border-radius:28px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#FF8FB2,#E86FA0 55%,#9C5FB0);box-shadow:0 16px 32px rgba(190,120,160,.28)}
+.head-card i{position:absolute;border-radius:50%;display:block}
+.head-card i:nth-child(1){width:230px;height:230px;left:-60px;top:-80px;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 70%)}
+.head-card i:nth-child(2){width:240px;height:240px;right:-70px;bottom:-100px;background:radial-gradient(circle,rgba(198,162,246,.4),rgba(198,162,246,0) 70%)}
+.head-card .sheen{position:absolute;width:560px;height:120px;left:-30px;top:56px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0));transform:rotate(-14deg)}
+.mynails{position:absolute;left:20px;top:16px;font-size:9px;letter-spacing:.24em;color:rgba(255,255,255,.85)}
+.gear{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center}
+.who{position:absolute;left:20px;top:48px;display:flex;align-items:center;gap:13px}
+.ava{width:72px;height:72px;border-radius:36px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ava img{width:64px;height:64px;border-radius:32px;object-fit:cover}
+.who .nm{font-size:22px;font-weight:700;color:#fff}
+.who .ds{font-size:10px;color:rgba(255,255,255,.82);margin-top:4px}
+.stats{position:absolute;left:18px;right:18px;bottom:14px;display:flex;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
+.stats div{flex:1;text-align:center;color:#fff}
+.stats b{font-size:17px}
+.stats span{display:block;font-size:9px;color:rgba(255,255,255,.82);margin-top:2px}
+.stats div+div{border-left:1px solid rgba(255,255,255,.22)}
+
+/* 弹层 */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.on{display:block}
+.sheet .mask{position:absolute;inset:0;background:rgba(60,30,45,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow-y:auto;background:#FFF9FA;border-radius:26px 26px 0 0;padding:20px 0 calc(24px + env(safe-area-inset-bottom));animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.panel h3{font-size:17px;margin:0 18px 12px}
+.opt{display:flex;align-items:center;gap:10px;padding:13px 18px;font-size:14px}
+.opt .ck{margin-left:auto;color:var(--pink);font-weight:800}
+.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:rgba(59,42,46,.92);color:#fff;
+  padding:10px 18px;border-radius:14px;font-size:13px;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:80%;text-align:center}
+.toast.on{opacity:1}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px 0}
+.empty{text-align:center;color:#B49AA0;font-size:13px;padding:50px 0}
+.back{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;color:var(--pink);font-weight:600;padding:calc(16px + env(safe-area-inset-top)) 18px 0}
+.hide{display:none!important}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 18px}
+.themes .sw{aspect-ratio:1;border-radius:14px;position:relative;box-shadow:0 4px 12px rgba(196,138,160,.18)}
+.themes .sw.on:after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;text-shadow:0 2px 6px rgba(150,60,90,.6)}
+</style>
+</head>
+<body>
+<div id="bg"><i></i><i></i><i></i><u></u></div>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ---------------- 图标 ---------------- */
+const IC={
+ home_l:'<path d="M4 10.4 12 3.9l8 6.5v8.4a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 18.8Z"/><path d="M9.5 20.5v-5.3h5v5.3"/>',
+ home_f:'<path fill-rule="evenodd" d="M3 10.1 12 2.9l9 7.2V18.9a2.1 2.1 0 0 1-2.1 2.1H5.1A2.1 2.1 0 0 1 3 18.9Z M9.5 21v-5.6h5V21Z"/>',
+ cat_l:'<path d="M5.3 5.6h2.7A1.3 1.3 0 0 1 9.3 6.9v10.5A1.3 1.3 0 0 1 8 18.7H5.3A1.3 1.3 0 0 1 4 17.4V6.9A1.3 1.3 0 0 1 5.3 5.6Z"/><path d="M10.6 8.4h2.7A1.3 1.3 0 0 1 14.6 9.7v7.7a1.3 1.3 0 0 1-1.3 1.3h-2.7a1.3 1.3 0 0 1-1.3-1.3V9.7A1.3 1.3 0 0 1 10.6 8.4Z"/><path d="M15.9 4.4h2.7A1.3 1.3 0 0 1 19.9 5.7v11.7a1.3 1.3 0 0 1-1.3 1.3h-2.7a1.3 1.3 0 0 1-1.3-1.3V5.7A1.3 1.3 0 0 1 15.9 4.4Z"/>',
+ cat_f:'<path d="M5.1 5.4h3.1a1.6 1.6 0 0 1 1.6 1.6v10.4a1.6 1.6 0 0 1-1.6 1.6H5.1a1.6 1.6 0 0 1-1.6-1.6V7a1.6 1.6 0 0 1 1.6-1.6Z"/><path d="M10.35 8.2h3.1a1.6 1.6 0 0 1 1.6 1.6v7.6a1.6 1.6 0 0 1-1.6 1.6h-3.1a1.6 1.6 0 0 1-1.6-1.6V9.8a1.6 1.6 0 0 1 1.6-1.6Z"/><path d="M15.6 4.2h3.1a1.6 1.6 0 0 1 1.6 1.6v11.6a1.6 1.6 0 0 1-1.6 1.6h-3.1a1.6 1.6 0 0 1-1.6-1.6V5.8a1.6 1.6 0 0 1 1.6-1.6Z"/>',
+ cal_l:'<path d="M6.4 5.8h11.2a2.6 2.6 0 0 1 2.6 2.6v9.6a2.6 2.6 0 0 1-2.6 2.6H6.4a2.6 2.6 0 0 1-2.6-2.6V8.4a2.6 2.6 0 0 1 2.6-2.6Z"/><path d="M3.8 10.4h16.4"/><path d="M8.4 3.6v3.4"/><path d="M15.6 3.6v3.4"/>',
+ cal_f:'<path fill-rule="evenodd" d="M6.4 5.4h11.2a2.9 2.9 0 0 1 2.9 2.9v9.4a2.9 2.9 0 0 1-2.9 2.9H6.4a2.9 2.9 0 0 1-2.9-2.9V8.3a2.9 2.9 0 0 1 2.9-2.9Z M7.4 12.9h2.5v2.5H7.4Z M10.8 12.9h2.5v2.5h-2.5Z M14.2 12.9h2.5v2.5h-2.5Z"/>',
+ me_l:'<path d="M12 4.4a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M5.2 20.5c.85-4 3.5-6.1 6.8-6.1s5.95 2.1 6.8 6.1"/>',
+ me_f:'<path d="M12 3.9a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z"/><path d="M4.4 20.8c.65-4.4 3.7-6.8 7.6-6.8s6.95 2.4 7.6 6.8Z"/>',
+ scan:'<path d="M4 9.2V6.6A2.6 2.6 0 0 1 6.6 4H9.2"/><path d="M14.8 4h2.6A2.6 2.6 0 0 1 20 6.6v2.6"/><path d="M20 14.8v2.6a2.6 2.6 0 0 1-2.6 2.6h-2.6"/><path d="M9.2 20H6.6A2.6 2.6 0 0 1 4 17.4v-2.6"/><ellipse cx="12" cy="12" rx="2.1" ry="2.9"/>',
+ fuse:'<path d="M12 3.6l7.4 3.6L12 10.8 4.6 7.2z"/><path d="M4.6 11.4l7.4 3.6 7.4-3.6"/><path d="M12 15.4v4.8"/><path d="M9.4 17.8l2.6 2.6 2.6-2.6"/>',
+ safe:'<path d="M12 3.6 19 6.2v6.1c0 4.3-3 6.9-7 8.1-4-1.2-7-3.8-7-8.1V6.2z"/><path d="M9.2 12l2 2.1 3.6-4"/>',
+ spark:'<path d="M12 3.6 13.9 9.6 20 11.5 13.9 13.4 12 19.4 10.1 13.4 4 11.5 10.1 9.6z"/>',
+ lash:'<path d="M4 10.5c2.4-2.6 5.2-3.9 8-3.9s5.6 1.3 8 3.9"/><path d="M5.6 13.2c2-1.9 4.2-2.9 6.4-2.9s4.4 1 6.4 2.9"/><path d="M8 10.3 6.9 8"/><path d="M12 8.3V5.8"/><path d="M16 10.3 17.1 8"/>',
+ theme:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.9 1.9-1.8 0-1.5-1.4-1.7-1.4-3 0-1 .8-1.8 1.9-1.8h1.4a4.3 4.3 0 0 0 4.3-4.3c0-3.4-3.6-6.1-8.1-6.1Z"/><circle cx="8.2" cy="10.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="11.4" cy="7.8" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.4" cy="8.6" r="1.1" fill="currentColor" stroke="none"/>',
+ photo:'<rect x="3.6" y="5.2" width="16.8" height="13.6" rx="3"/><circle cx="8.6" cy="10" r="1.5"/><path d="M4 17l4.6-4.4 3.2 3 3-2.6L20 17.4"/>',
+ bell:'<path d="M6.6 16.4V11a5.4 5.4 0 0 1 10.8 0v5.4l1.4 1.8H5.2Z"/><path d="M10 20.4a2.2 2.2 0 0 0 4 0"/>',
+ list:'<path d="M4.6 7h14.8"/><path d="M4.6 12h14.8"/><path d="M4.6 17h9.4"/>',
+ cube:'<path d="M12 3.4 19.4 7.5v9L12 20.6 4.6 16.5v-9z"/><path d="M4.6 7.5 12 11.6l7.4-4.1"/><path d="M12 11.6v9"/>',
+ paw:'<ellipse cx="12" cy="15.6" rx="5.2" ry="4.4"/><ellipse cx="6.4" cy="9.8" rx="2.1" ry="2.5"/><ellipse cx="12" cy="7.4" rx="2.1" ry="2.5"/><ellipse cx="17.6" cy="9.8" rx="2.1" ry="2.5"/>'
+};
+function svg(k,size,color,sw){
+  const body=IC[k]||'';
+  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color||'currentColor'}" stroke-width="${sw||1.7}" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
+}
+function fillSvg(k,size,color){
+  return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${color}" stroke="none">${IC[k]}</svg>`;
+}
+
+/* ---------------- 状态与存储 ---------------- */
+const MODELS=[
+ ['豆包 Seedream 5.5','doubao-seedream-5-5-261028','5.5'],
+ ['Seedream 5.0 Pro','doubao-seedream-5-0-pro-260628','5.0 Pro'],
+ ['Seedream 5.0 Flash','doubao-seedream-5-0-flash-260915','5.0 Flash'],
+ ['Seedream 4.0','doubao-seedream-4-0-260415','4.0']
+];
+const DEF_PROMPT='保持原照片的手部姿势、肤色与背景不变，把指甲替换成第二张参考图中的美甲款式，甲型与原图一致，光影和边缘自然融合，高清真实质感，不要改变手指数量与比例。';
+const THEMES=[
+ {id:'d1',n:'晨曦弥散',css:'linear-gradient(160deg,#FFE9F1 0%,#F6E7FB 48%,#FFF2E9 100%)'},
+ {id:'d3',n:'紫雾粉云',css:'linear-gradient(165deg,#F2E7FD 0%,#FBE4F1 55%,#FFF0F5 100%)'},
+ {id:'d5',n:'蜜桃蓝调',css:'linear-gradient(160deg,#FFE7E0 0%,#F4EAFB 52%,#E8F1FF 100%)'},
+ {id:'d8',n:'奶油日出',css:'linear-gradient(160deg,#FFF3E0 0%,#FFE8F0 55%,#F7E9FB 100%)'}
+];
+const S={
+ tab:0, view:'main',
+ key:localStorage.getItem('nk')||'',
+ model:+(localStorage.getItem('nm')||3),
+ theme:localStorage.getItem('nt')||'d1',
+ prompt:localStorage.getItem('np')||DEF_PROMPT,
+ nickname:localStorage.getItem('nn')||'猫爪甲',
+ baseImg:null, designImg:null, result:null, busy:false,
+ records:[]
+};
+function save(){localStorage.setItem('nk',S.key);localStorage.setItem('nm',S.model);localStorage.setItem('nt',S.theme);localStorage.setItem('np',S.prompt);localStorage.setItem('nn',S.nickname)}
+
+/* IndexedDB 存记录（图片用 Blob） */
+let DB=null;
+function openDB(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open('nailai',1);
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('rec'))d.createObjectStore('rec',{keyPath:'id'});};
+    r.onsuccess=()=>{DB=r.result;res(DB)};
+    r.onerror=()=>rej(r.error);
+  });
+}
+function dbPut(rec){return new Promise((res,rej)=>{const t=DB.transaction('rec','readwrite');t.objectStore('rec').put(rec);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function dbAll(){return new Promise((res,rej)=>{const t=DB.transaction('rec','readonly');const q=t.objectStore('rec').getAll();q.onsuccess=()=>res(q.result.sort((a,b)=>b.ts-a.ts));q.onerror=()=>rej(q.error)})}
+function dbDel(id){return new Promise((res,rej)=>{const t=DB.transaction('rec','readwrite');t.objectStore('rec').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function dbClear(){return new Promise((res)=>{const t=DB.transaction('rec','readwrite');t.objectStore('rec').clear();t.oncomplete=res})}
+
+/* ---------------- 工具 ---------------- */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function dstr(ts){const d=new Date(ts);return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function todayKey(ts){const d=new Date(ts);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
+
+/* 压缩到最长边 max，返回 dataURL */
+function compress(file,max){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        let {width:w,height:h}=img;
+        const k=Math.min(1,max/Math.max(w,h));
+        w=Math.round(w*k);h=Math.round(h*k);
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0,w,h);
+        res(c.toDataURL('image/jpeg',.9));
+      };
+      img.onerror=()=>rej(new Error('图片读取失败'));
+      img.src=fr.result;
+    };
+    fr.onerror=()=>rej(new Error('文件读取失败'));
+    fr.readAsDataURL(file);
+  });
+}
+function dataURLtoBlob(u){const [h,b]=u.split(',');const m=h.match(/:(.*?);/)[1];const bin=atob(b);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:m})}
+
+/* ---------------- 渲染 ---------------- */
+const app=document.getElementById('app');
+function render(){
+  document.getElementById('bg').style.background=THEMES.find(t=>t.id===S.theme).css;
+  if(S.view==='edit'){app.innerHTML=viewEdit();bindEdit();return}
+  app.innerHTML=(S.tab===0?viewHome():S.tab===1?viewCat():S.tab===2?viewCal():viewMe())+tabbar();
+  bindMain();
+}
+function tabbar(){
+  const T=[['home','首页'],['cat','分类'],['cal','日历'],['me','我的']];
+  return `<div class="tabbar">${T.map(([k,t],i)=>`<div class="tab" data-tab="${i}">${
+    i===S.tab?`<div class="pill">${fillSvg(k+'_f',19,'#fff')}<b>${t}</b></div>`
+    :`<div class="idle">${svg(k+'_l',22,'#A8969B')}<span>${t}</span></div>`}</div>`).join('')}</div>`;
+}
+
+/* 首页 */
+function viewHome(){
+  const slides=[
+    ['linear-gradient(135deg,#FFC7D8 0%,#F198BE 55%,#D97BB8 100%)','奶油花朵 · 短甲','本周最热 · 短甲显干净'],
+    ['linear-gradient(135deg,#EFD5FA 0%,#C79BE8 55%,#9E77D8 100%)','莓果猫眼 · 方甲','显白显气质 · 方圆甲'],
+    ['linear-gradient(135deg,#FFE3CB 0%,#F7B79C 55%,#EC8E86 100%)','裸粉法式 · 椭圆甲','通勤不出错 · 裸粉系']];
+  const recs=S.records.slice(0,6);
+  return `
+  <div class="head">
+    <div class="badge">${fillSvg('paw',23,'#fff')}</div>
+    <div><div class="h1">猫爪甲</div><div class="sub">把心动款式，一键换到你的手上</div></div>
+  </div>
+  <div class="banner" id="banner">${slides.map(([bg,cap,sub])=>`<div class="slide" style="background:${bg}">
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 20px">
+      <div style="font-size:19px;font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(140,60,95,.25)">${cap}</div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,.92);margin-top:6px">${sub}</div>
+      <div style="margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.55);border-radius:14px;padding:6px 12px;width:fit-content;font-size:11.5px;color:#fff;font-weight:700">点底部「AI 换甲」马上试</div>
+    </div>
+    <svg style="position:absolute;right:-14px;bottom:-18px;opacity:.5" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1" stroke-linejoin="round"><path d="M7.6 3.4h4.4a2.4 2.4 0 0 1 2.4 2.4v12.4a2.4 2.4 0 0 1-2.4 2.4H7.6a2.4 2.4 0 0 1-2.4-2.4V5.8a2.4 2.4 0 0 1 2.4-2.4Z"/><path d="M15.6 6.2h1.6a2.2 2.2 0 0 1 2.2 2.2v9.4a2.2 2.2 0 0 1-2.2 2.2h-1.6"/></svg>
+  </div>`).join('')}</div>
+  <div class="dots" id="dots">${slides.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>
+  <div class="sec"><b>今日灵感</b></div>
+  <div class="feat">
+    ${[['scan','底图识别','自动定位甲面'],['fuse','款式迁移','纹理真实贴合'],['safe','自然融合','光影自动匹配'],['spark','本地运行','照片不外传']].map(([k,t,s])=>
+      `<div>${svg(k,20,'#E8607F')}<span class="t">${t}</span><span class="s">${s}</span></div>`).join('')}
+  </div>
+  <div class="two">
+    <div class="big" data-go="edit"><div class="lab">AI 换甲</div><div class="sm">底图 + 款式参考图<br>一键生成同款</div><div class="go">${svg('spark',14,'#E8607F')}</div></div>
+    <div class="big" data-go="lash"><div class="lab" style="color:#A78BC8">AI 美睫</div><div class="sm">正在打磨中<br>敬请期待</div><div class="go">${svg('lash',14,'#A78BC8')}</div></div>
+  </div>
+  <div class="sec"><b>我的美甲</b><span class="more" data-go="cat">全部 ›</span></div>
+  ${recs.length?`<div class="hscroll">${recs.map(r=>`<div class="rec" data-open="${r.id}"><img src="${r.thumb}" alt=""><span>${dstr(r.ts)}</span></div>`).join('')}</div>`
+    :`<div class="hscroll"><div class="empty" style="padding:16px 4px">还没有记录，去「AI 换甲」做第一款吧</div></div>`}
+  <div style="text-align:center;font-size:10px;color:#C3B2B7;padding:22px 0 6px">猫爪甲 · 本地出图 · 照片不上传服务器</div>`;
+}
+
+/* 分类 = 全部记录 */
+function viewCat(){
+  const rs=S.records;
+  return `<div class="head"><div class="h1" style="margin-top:6px">我的美甲</div>
+    <div style="margin-left:auto;font-size:12px;color:var(--gray)">${rs.length} 款</div></div>
+  <div style="height:14px"></div>
+  ${rs.length?`<div class="grid">${rs.map(r=>`<div class="cell" data-open="${r.id}"><img src="${r.thumb}" alt=""><div class="d">${dstr(r.ts)}</div></div>`).join('')}</div>`
+   :`<div class="empty">还没有记录<br>点底部「首页 → AI 换甲」开始</div>`}
+  <div style="height:16px"></div>`;
+}
+
+/* 日历 = 按天分组 */
+function viewCal(){
+  const g={};
+  S.records.forEach(r=>{(g[todayKey(r.ts)]=g[todayKey(r.ts)]||[]).push(r)});
+  const keys=Object.keys(g).sort((a,b)=>b.localeCompare(a));
+  return `<div class="head"><div class="h1" style="margin-top:6px">日历</div></div>
+  <div style="height:14px"></div>
+  ${keys.length?keys.map(k=>{
+    const [y,m,d]=k.split('-');
+    return `<div class="sec"><b>${m} 月 ${d} 日</b><span class="more">${g[k].length} 款</span></div>
+    <div class="hscroll">${g[k].map(r=>`<div class="rec" data-open="${r.id}"><img src="${r.thumb}" alt=""><span>${dstr(r.ts).split(' ')[1]}</span></div>`).join('')}</div>`;
+  }).join(''):'<div class="empty">还没有记录</div>'}
+  <div style="height:16px"></div>`;
+}
+
+/* 我的 */
+function viewMe(){
+  return `
+  <div class="head-card">
+    <i></i><i></i><div class="sheen"></div>
+    <div class="mynails">MY NAILS</div>
+    <div class="gear" data-go="settings">${svg('list',17,'rgba(255,255,255,.9)')}</div>
+    <div class="who">
+      <div class="ava">${fillSvg('paw',34,'#E8607F')}</div>
+      <div><div class="nm">${esc(S.nickname)}</div><div class="ds">已经记录 ${S.records.length} 款美甲</div></div>
+    </div>
+    <div class="stats">
+      <div><b>${S.records.length}</b><span>款美甲</span></div>
+      <div><b>${MODELS[S.model][2]}</b><span>模型</span></div>
+      <div><b>Web</b><span>版本</span></div>
+    </div>
+  </div>
+  <div class="label">外观与内容</div>
+  <div class="list">
+    <div class="li" data-go="theme"><div class="ib">${svg('theme',18,'#E8607F')}</div><div><div class="tt">背景主题</div><div class="ss">${THEMES.find(t=>t.id===S.theme).n}</div></div><div class="ar">›</div></div>
+    <div class="li" data-go="nick"><div class="ib">${svg('me_l',18,'#E8607F')}</div><div><div class="tt">昵称</div><div class="ss">${esc(S.nickname)}</div></div><div class="ar">›</div></div>
+  </div>
+  <div class="label">数据与设置</div>
+  <div class="list">
+    <div class="li" data-go="settings"><div class="ib">${svg('fuse',18,'#E8607F')}</div><div><div class="tt">接口与模型设置</div><div class="ss">${S.key?'Key 已设置':'还没填 API Key'} · ${MODELS[S.model][0]}</div></div><div class="ar">›</div></div>
+    <div class="li" data-go="clear"><div class="ib">${svg('list',18,'#E8607F')}</div><div><div class="tt">清空全部记录</div><div class="ss">只删本机数据，不影响已下载的图</div></div><div class="ar">›</div></div>
+  </div>
+  <div style="text-align:center;font-size:10px;color:#C3B2B7;padding:20px 0 6px">猫爪甲 Web · 2.6.0 · 安卓包与网页共用同一套 Key</div>`;
+}
+
+/* 换甲页 */
+function viewEdit(){
+  return `
+  <div class="back" data-go="back">‹ 返回</div>
+  <div style="padding:6px 18px 0">
+    <div class="h1" style="font-size:19px;line-height:1.35">底图 + 款式参考图<br>一键生成同款美甲</div>
+    <div class="sub">两张图都是从你手机相册里选，照片只在你的浏览器里处理</div>
+  </div>
+  <div style="height:16px"></div>
+  <div class="slot" id="slotBase">
+    <div class="tag">底图 · 你的手</div>
+    ${S.baseImg?`<img src="${S.baseImg}"><div class="del" data-del="base">×</div>`
+      :`<div class="ph">${svg('photo',30,'#D3B9C0')}<span>点这里选一张手部照片</span></div>`}
+  </div>
+  <div style="height:10px"></div>
+  <div class="slot" id="slotDesign" style="height:150px">
+    <div class="tag">款式参考图</div>
+    ${S.designImg?`<img src="${S.designImg}"><div class="del" data-del="design">×</div>`
+      :`<div class="ph">${svg('spark',28,'#D3B9C0')}<span>点这里选想做的美甲图</span></div>`}
+  </div>
+  <div style="height:14px"></div>
+  <div class="field"><div class="k">提示词</div><textarea id="promptBox">${esc(S.prompt)}</textarea></div>
+  <button class="btn" id="btnGen" ${S.busy?'disabled':''}>${S.busy?'<span class="row" style="justify-content:center;gap:9px"><span class="spin"></span>正在生成…</span>':'开始生成'}</button>
+  ${S.result?`
+  <div style="height:20px"></div>
+  <div class="sec"><b>生成结果</b><span class="more" data-dl="1">保存到相册 ›</span></div>
+  <div class="result"><img src="${S.result}" alt=""></div>
+  <div style="display:flex;gap:10px;padding:12px 18px 0">
+    <button class="btn ghost sm" data-again="1">再生成一次</button>
+    <button class="btn ghost sm" data-go="back">完成</button>
+  </div>`:''}
+  <div style="height:22px"></div>
+  <input type="file" accept="image/*" id="fBase" class="hide">
+  <input type="file" accept="image/*" id="fDesign" class="hide">`;
+}
+function bindEdit(){
+  const fB=document.getElementById('fBase'),fD=document.getElementById('fDesign');
+  document.getElementById('slotBase').onclick=e=>{if(e.target.dataset.del)return;fB.click()};
+  document.getElementById('slotDesign').onclick=e=>{if(e.target.dataset.del)return;fD.click()};
+  fB.onchange=async()=>{if(!fB.files[0])return;S.baseImg=await compress(fB.files[0],1400);render()};
+  fD.onchange=async()=>{if(!fD.files[0])return;S.designImg=await compress(fD.files[0],1400);render()};
+  document.querySelectorAll('[data-del]').forEach(el=>el.onclick=e=>{
+    e.stopPropagation();
+    if(el.dataset.del==='base')S.baseImg=null;else S.designImg=null;render();
+  });
+  const pb=document.getElementById('promptBox');
+  if(pb)pb.oninput=()=>{S.prompt=pb.value;save()};
+  const bg=document.getElementById('btnGen');
+  if(bg)bg.onclick=generate;
+  document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
+  const dl=document.querySelector('[data-dl]');
+  if(dl)dl.onclick=()=>downloadResult();
+  const ag=document.querySelector('[data-again]');
+  if(ag)ag.onclick=generate;
+}
+
+/* ---------------- 动作 ---------------- */
+function bindMain(){
+  document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{S.tab=+el.dataset.tab;S.view='main';render();window.scrollTo(0,0)});
+  document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
+  document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openRecord(el.dataset.open));
+  const banner=document.getElementById('banner');
+  if(banner){
+    banner.onscroll=()=>{
+      const i=Math.round(banner.scrollLeft/banner.clientWidth);
+      document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+    };
+  }
+}
+function go(v){
+  if(v==='edit'){S.view='edit';S.result=null;render();window.scrollTo(0,0);return}
+  if(v==='back'){S.view='main';render();window.scrollTo(0,0);return}
+  if(v==='cat'){S.tab=1;S.view='main';render();return}
+  if(v==='lash'){toast('美睫功能还在做，先用换甲吧');return}
+  if(v==='settings'){openSettings();return}
+  if(v==='theme'){openTheme();return}
+  if(v==='nick'){const n=prompt('输入昵称',S.nickname);if(n&&n.trim()){S.nickname=n.trim().slice(0,12);save();render()}return}
+  if(v==='clear'){if(confirm('清空全部美甲记录？此操作不可恢复')){dbClear().then(()=>{S.records=[];render();toast('已清空')})}return}
+}
+async function generate(){
+  if(!S.key){toast('先去「我的 → 接口与模型设置」填火山方舟 API Key');return}
+  if(!S.baseImg){toast('先选一张手部照片');return}
+  if(!S.designImg){toast('再选一张款式参考图');return}
+  S.busy=true;S.result=null;render();
+  try{
+    const res=await fetch('https://ark.cn-beijing.volces.com/api/v3/images/generations',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.key.trim()},
+      body:JSON.stringify({
+        model:MODELS[S.model][1],
+        prompt:S.prompt,
+        image:[S.baseImg,S.designImg],
+        size:'2K',
+        response_format:'b64_json',
+        watermark:false
+      })
+    });
+    const txt=await res.text();
+    let j={};try{j=JSON.parse(txt)}catch(e){}
+    if(!res.ok){
+      const msg=(j.error&&j.error.message)||('HTTP '+res.status);
+      throw new Error(msg);
+    }
+    const b64=j.data&&j.data[0]&&(j.data[0].b64_json||null);
+    const url=j.data&&j.data[0]&&j.data[0].url;
+    const out=b64?('data:image/jpeg;base64,'+b64):url;
+    if(!out)throw new Error('返回里没有图片数据');
+    S.result=out;
+    const thumb=await shrink(out,420);
+    const rec={id:String(Date.now()),ts:Date.now(),prompt:S.prompt,model:MODELS[S.model][1],thumb,img:await toBlob(out)};
+    await dbPut(rec);
+    S.records=await dbAll();
+    toast('生成成功，已存进「我的美甲」');
+  }catch(e){
+    let m=e.message||'生成失败';
+    if(/Failed to fetch/i.test(m))m='网络被拦截：确认已连网，或浏览器不允许访问该域名';
+    alert('生成失败：'+m);
+  }finally{
+    S.busy=false;render();
+  }
+}
+function shrink(dataURL,max){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL('image/jpeg',.8));
+    };
+    img.onerror=()=>res(dataURL);
+    img.src=dataURL;
+  });
+}
+function toBlob(dataURL){
+  return new Promise(res=>{
+    if(dataURL.startsWith('data:')){res(dataURLtoBlob(dataURL));return}
+    fetch(dataURL).then(r=>r.blob()).then(res).catch(()=>res(null));
+  });
+}
+function downloadResult(){
+  if(!S.result)return;
+  const a=document.createElement('a');
+  a.href=S.result;a.download='catpaw-'+Date.now()+'.jpg';
+  document.body.appendChild(a);a.click();a.remove();
+  toast('已保存（iPhone 也可长按图片存到相册）');
+}
+async function openRecord(id){
+  const r=S.records.find(x=>x.id===id);if(!r)return;
+  const url=r.img?(URL.createObjectURL(r.img)):r.thumb;
+  const box=document.createElement('div');
+  box.className='sheet on';
+  box.innerHTML=`<div class="mask"></div><div class="panel" style="padding:16px 0 calc(20px + env(safe-area-inset-bottom))">
+    <h3>${dstr(r.ts)}</h3>
+    <div style="padding:0 18px"><img src="${url}" style="width:100%;border-radius:16px;display:block"></div>
+    <div style="padding:0 18px;font-size:11px;color:#A8969B;margin-top:10px;line-height:1.6">${esc(r.prompt||'')}</div>
+    <div style="display:flex;gap:10px;padding:14px 18px 0">
+      <button class="btn ghost sm" id="rSave">保存图片</button>
+      <button class="btn ghost sm" id="rDel" style="color:#C94665">删除</button>
+    </div>
+    <button class="btn sm" id="rClose" style="margin:10px 18px 0;width:calc(100% - 36px)">关闭</button>
+  </div>`;
+  document.body.appendChild(box);
+  box.querySelector('.mask').onclick=()=>box.remove();
+  box.querySelector('#rClose').onclick=()=>box.remove();
+  box.querySelector('#rSave').onclick=()=>{
+    const a=document.createElement('a');a.href=url;a.download='catpaw-'+r.id+'.jpg';
+    document.body.appendChild(a);a.click();a.remove();toast('已保存');
+  };
+  box.querySelector('#rDel').onclick=async()=>{
+    if(!confirm('删除这条记录？'))return;
+    await dbDel(r.id);S.records=await dbAll();box.remove();render();toast('已删除');
+  };
+}
+
+/* 设置弹层 */
+function openSettings(){
+  const box=document.createElement('div');
+  box.className='sheet on';
+  box.innerHTML=`<div class="mask"></div><div class="panel">
+    <h3>接口与模型设置</h3>
+    <div class="field" style="margin:0 18px 12px"><div class="k">火山方舟 API Key</div>
+      <input id="kIn" placeholder="粘贴你的 ARK API Key" value="${esc(S.key)}" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+    <div class="field" style="margin:0 18px 12px"><div class="k">出图模型</div>
+      ${MODELS.map(([n,id],i)=>`<div class="opt" data-m="${i}"><div><div style="font-size:14px">${n}</div><div style="font-size:10px;color:#A8969B;margin-top:2px">${id}</div></div><div class="ck">${i===S.model?'✓':''}</div></div>`).join('')}</div>
+    <div style="font-size:10.5px;color:#A8969B;padding:0 18px;line-height:1.7">Key 只存在你这台设备的浏览器里，不会上传到任何服务器。手机上如果之前用安卓版填过同一个 Key，直接粘过来即可。</div>
+    <button class="btn" id="sSave">保存</button>
+    <button class="btn ghost" id="sClose" style="margin-top:10px">关闭</button>
+  </div>`;
+  document.body.appendChild(box);
+  box.querySelector('.mask').onclick=()=>box.remove();
+  box.querySelector('#sClose').onclick=()=>box.remove();
+  box.querySelectorAll('[data-m]').forEach(el=>el.onclick=()=>{
+    S.model=+el.dataset.m;
+    box.querySelectorAll('.ck').forEach((c,i)=>c.textContent=i===S.model?'✓':'');
+  });
+  box.querySelector('#sSave').onclick=()=>{
+    S.key=box.querySelector('#kIn').value.trim();
+    save();box.remove();render();toast('已保存设置');
+  };
+}
+/* 主题弹层 */
+function openTheme(){
+  const box=document.createElement('div');
+  box.className='sheet on';
+  box.innerHTML=`<div class="mask"></div><div class="panel">
+    <h3>背景主题</h3>
+    <div class="themes">${THEMES.map(t=>`<div class="sw ${t.id===S.theme?'on':''}" data-t="${t.id}" style="background:${t.css}"></div>`).join('')}</div>
+    <div style="text-align:center;font-size:10.5px;color:#A8969B;margin-top:12px">更多弥散背景在安卓版里</div>
+    <button class="btn ghost" id="tClose" style="margin-top:16px">关闭</button>
+  </div>`;
+  document.body.appendChild(box);
+  box.querySelector('.mask').onclick=()=>box.remove();
+  box.querySelector('#tClose').onclick=()=>box.remove();
+  box.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{
+    S.theme=el.dataset.t;save();box.remove();render();
+  });
+}
+
+/* ---------------- 启动 ---------------- */
+(async function init(){
+  try{
+    await openDB();
+    S.records=await dbAll();
+  }catch(e){console.warn(e)}
+  const ICON='data:image/png;base64,__ICON_B64__';
+  const l1=document.createElement('link');l1.rel='apple-touch-icon';l1.href=ICON;document.head.appendChild(l1);
+  const l2=document.createElement('link');l2.rel='icon';l2.href=ICON;document.head.appendChild(l2);
+  render();
+})();
+</script>
+</body>
+</html>
